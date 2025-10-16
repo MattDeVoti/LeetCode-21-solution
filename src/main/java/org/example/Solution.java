@@ -25,42 +25,26 @@ public class Solution {
 //    }
 
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        ListNode mergedList = null;
-        ListNode currentNode = new ListNode();
+        ListNode dummy = new ListNode(0);
+        ListNode current = dummy;
 
-        if(list1 == null && list2 == null){
-            return null;
-        } else if(list1 == null){
-            return list2;
-        } else if(list2 == null){
-            return list1;
-        }
-
-
-        while(true) {
-            if (list1.val <= list2.val) {
-                currentNode.val = list1.val;
+        while(list1 != null && list2 != null){
+            if(list1.val<=list2.val){
+                current.next = list1;
                 list1 = list1.next;
-                if(list1 == null) {
-                    currentNode.next = list2;
-                    break;
-                }
             } else {
-                currentNode.val = list2.val;
+                current.next = list2;
                 list2 = list2.next;
-                if(list2 == null) {
-                    currentNode.next = list1;
-                    break;
-                }
             }
-
-            currentNode.next = new ListNode();
-            if(mergedList == null){
-                mergedList = currentNode;
-            }
-            currentNode = currentNode.next;
+            current = current.next;
         }
-        return mergedList;
+        if(list1 != null){
+            current.next = list1;
+        } else {
+            current.next = list2;
+        }
+
+        return dummy.next;
     }
 
     public ListNode listNodeBuilder(int[] nums){
